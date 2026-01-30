@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="gestion_podcasts_v2" default="default" basedir=".">
+    <description>Builds, tests, and runs the project gestion_podcasts_v2.</description>
+    <import file="nbproject/build-impl.xml"/>
+
+    <!-- Define properties for library paths and JAR files -->
+    <property name="lib.dir" value="lib"/>
+    <property name="jaxb.jar" value="${lib.dir}/jaxb.jar"/>
+    <!-- Add more properties for other dependencies if needed -->
+
+    <!-- Initialize -->
+    <target name="-pre-init">
+        <mkdir dir="${lib.dir}"/>
+    </target>
+
+    <!-- Update the classpath to include the libraries -->
+    <path id="classpath">
+        <fileset dir="${lib.dir}">
+            <include name="*.jar"/>
+        </fileset>
+    </path>
+
+    <!-- Compile task -->
+    <target name="-post-compile">
+        <!-- Copy JAXB JAR file to lib directory -->
+        <copy file="path/to/downloaded/jaxb.jar" tofile="${jaxb.jar}"/>
+    </target>
+
+    <!-- Run task -->
+    <!-- Modify the existing run target to include the classpath -->
+    <target name="run" depends="compile">
+        <java classname="User" fork="true">
+            <classpath refid="classpath"/>
+        </java>
+    </target>
+
+    <!-- Clean task -->
+    <!-- Ensure that the clean target also deletes the lib directory -->
+    <target name="-post-clean">
+        <delete dir="${lib.dir}"/>
+    </target>
+
+</project>
